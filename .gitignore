@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+
+# Runtime data (keep directory placeholders)
+data/uploads/*
+!data/uploads/.gitkeep
+data/transcripts/*
+!data/transcripts/.gitkeep
+
+# Whisper / Hugging Face model cache
+model-cache/

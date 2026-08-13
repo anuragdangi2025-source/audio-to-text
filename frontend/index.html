@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Audio to Text</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <div class="brand-text">
+          <strong>AI Audio to Text</strong>
+          <span>Local transcription</span>
+        </div>
+      </div>
+      <div id="model-status" class="system-status">Checking model...</div>
+    </header>
+
+    <section class="hero">
+      <h1>AI Audio to Text</h1>
+      <p>
+        Convert interviews, meetings, and recordings into clean timestamped transcripts.
+        Everything runs locally in Docker.
+      </p>
+    </section>
+
+    <main class="main">
+      <section
+        id="dropzone"
+        class="uploader"
+        tabindex="0"
+        aria-label="Drag and drop audio or video file"
+      >
+        <div class="uploader-inner">
+          <p class="uploader-title">Drag &amp; drop your audio or video</p>
+          <p class="uploader-sub">or choose a file from your computer</p>
+          <label class="button button-primary" for="file-input">Browse File</label>
+          <input
+            id="file-input"
+            type="file"
+            accept=".mp3,.wav,.m4a,.mp4,.webm,.flac,.ogg,.aac,.mov,audio/*,video/*"
+            hidden
+          />
+          <p class="uploader-formats">
+            Supported formats: MP3, WAV, M4A, MP4, WEBM, FLAC, OGG, AAC, MOV
+          </p>
+        </div>
+      </section>
+
+      <section id="file-meta" class="file-panel hidden">
+        <div class="file-grid">
+          <div class="file-item file-item-wide">
+            <span>Selected file</span>
+            <strong id="file-name">—</strong>
+          </div>
+          <div class="file-item">
+            <span>Size</span>
+            <strong id="file-size">—</strong>
+          </div>
+          <div class="file-item">
+            <span>Type</span>
+            <strong id="file-type">—</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="transcribe-btn" class="button button-primary" type="button" disabled>
+            Transcribe
+          </button>
+          <button id="clear-btn" class="button button-secondary" type="button" disabled>
+            Clear / Reset
+          </button>
+        </div>
+
+        <div class="status-panel">
+          <div class="status-line">
+            <span>Upload</span>
+            <strong id="upload-status">Waiting for file</strong>
+          </div>
+          <div class="status-line">
+            <span>Transcription</span>
+            <strong id="job-status">Idle</strong>
+          </div>
+          <div class="progress-meta">
+            <strong id="progress-percent">0%</strong>
+            <span id="eta-status">ETA: —</span>
+          </div>
+          <div class="progress" aria-hidden="true">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <p id="audio-progress" class="audio-progress">Audio processed: —</p>
+          <p id="status-message" class="status-message">Select a file to begin.</p>
+          <p id="error-message" class="error-message hidden"></p>
+        </div>
+      </section>
+
+      <section class="transcript-panel">
+        <div class="transcript-toolbar">
+          <div>
+            <h2>Transcript</h2>
+            <p>Timestamped output appears here after processing.</p>
+          </div>
+          <div class="transcript-actions">
+            <button id="copy-btn" class="button button-secondary" type="button" disabled>
+              Copy Transcript
+            </button>
+            <button id="download-btn" class="button button-primary" type="button" disabled>
+              Download TXT
+            </button>
+          </div>
+        </div>
+        <pre id="transcript-view" class="transcript" aria-live="polite">No transcript yet.</pre>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Private local processing · No cloud upload · Powered by faster-whisper
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
